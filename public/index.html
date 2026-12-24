@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MountainChickenGames</title>
+  <meta name="description" content="Browser games, named after a very large frog.">
+  <meta name="theme-color" content="#1b2925">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/motion.js"></script>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/scene.js"></script>
+  <script type="module" src="/js/games.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="/" aria-label="MountainChickenGames home">
+      <img src="/img/logo.svg" alt="" width="212" height="157">
+      <span>Mountain<br>Chicken<br>Games</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/games/">Games</a>
+      <a href="/sign-in" data-account>Sign in</a>
+      <span class="hopper" aria-hidden="true"><img class="sit" src="/img/logo.svg" alt=""><img class="leap" src="/img/leap.svg" alt=""></span>
+    </nav>
+    <button class="motion" type="button" hidden></button>
+  </header>
+  <main id="main" class="home">
+    <section class="hero">
+      <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="moon" cx="770" cy="345" r="200"/>
+        <path class="far" d="M-600 700 V520 C-400 470 -250 440 -80 500 C20 535 90 430 190 420 C300 410 350 520 460 515 C560 510 600 440 690 450 C800 462 850 540 960 520 C1060 500 1110 410 1210 430 C1400 470 1600 520 1800 480 V700 Z"/>
+        <path class="mid" d="M-600 700 V560 C-400 600 -200 520 -40 545 C90 565 150 500 260 512 C390 526 430 600 560 590 C690 580 730 545 850 560 C960 574 1000 500 1110 505 C1260 512 1400 590 1800 560 V700 Z"/>
+        <path class="near" id="ridge" d="M-600 640 C-400 610 -200 650 -40 632 C120 614 220 660 360 642 C500 624 600 545 740 541 C870 537 930 628 1060 634 C1200 640 1400 600 1800 640"/>
+        <path class="near" d="M-600 640 C-400 610 -200 650 -40 632 C120 614 220 660 360 642 C500 624 600 545 740 541 C870 537 930 628 1060 634 C1200 640 1400 600 1800 640 V760 H-600 Z"/>
+        <g id="frog" transform="translate(760 543)"><g id="pose" transform="scale(.95)">
+          <g id="sit" transform="translate(-112 -165)"><path fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round" d="M211 63 C207 53 194 46 181 43 C180 26 158 20 149 34 C146 38 143 40 139 41 C106 48 70 70 48 101 C30 104 12 120 12 141 C12 155 22 165 36 165 L112 165 C119 165 120 157 113 155 C119 152 116 145 109 146 L93 147 C106 142 116 134 123 124 C130 129 137 131 143 131 L146 151 C138 154 139 165 148 165 L186 165 C193 165 193 157 187 155 C192 151 188 145 182 146 L166 148 C164 134 164 120 168 107 C187 97 216 82 211 63 Z"/><circle class="eye" cx="166" cy="42" r="5.5"/></g>
+          <g id="leap" transform="translate(-130 -140)" display="none"><path fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round" d="M249 48 C245 39 234 34 222 32 C219 16 199 14 191 27 C158 30 122 48 98 78 C84 84 70 95 60 109 L26 124 C20 118 11 122 14 130 C6 131 5 141 13 143 C12 152 22 155 27 148 C34 153 42 147 39 140 L78 126 C92 122 104 116 112 109 C130 115 150 113 164 105 L186 122 C182 130 188 138 196 134 C201 141 211 136 209 128 C218 127 218 117 210 115 L191 93 C214 86 254 68 249 48 Z"/><circle cx="207" cy="32" r="5.5"/></g>
+        </g></g>
+      </svg>
+      <div class="hero-text">
+        <h1>Mountain Chicken Games</h1>
+        <p>Browser games, named after a very large frog.</p>
+        <a class="btn" href="/games/">See the games</a>
+      </div>
+      <p class="hint"><span class="big">Click the hills to move the frog.</span><span class="small">Tap the hills to move the frog.</span></p>
+    </section>
+
+    <section class="latest" data-latest hidden>
+      <h2>New games</h2>
+      <ul class="grid" data-games="3"></ul>
+    </section>
+
+    <section class="about">
+      <h2>It’s a frog</h2>
+      <div class="prose">
+        <p>The mountain chicken, <i lang="la">Leptodactylus fallax</i>, is one of the biggest frogs in the world. It lives on two Caribbean islands, Dominica and Montserrat. People there used to hunt it for food, and it’s said to taste like chicken, so that’s the name it got.</p>
+        <p>It’s now critically endangered. A fungal disease wiped out most of them, and very few are left in the wild.</p>
+      </div>
+      <figure class="lifesize">
+        <img src="/img/logo.svg" alt="Side view of a sitting mountain chicken frog, white with a black outline">
+        <figcaption><span class="ruler" aria-hidden="true"></span><span class="big">About 20 cm. On most computer screens, this is close to life size.</span><span class="small">A big one is about 20 cm long, which is longer than your phone.</span></figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in · MountainChickenGames</title>
+  <meta name="description" content="Sign in to keep your game saves in the cloud.">
+  <meta name="theme-color" content="#1b2925">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/motion.js"></script>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/account.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="/" aria-label="MountainChickenGames home">
+      <img src="/img/logo.svg" alt="" width="212" height="157">
+      <span>Mountain<br>Chicken<br>Games</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/games/">Games</a>
+      <a href="/sign-in" aria-current="page" data-account>Sign in</a>
+      <span class="hopper" aria-hidden="true"><img class="sit" src="/img/logo.svg" alt=""><img class="leap" src="/img/leap.svg" alt=""></span>
+    </nav>
+    <button class="motion" type="button" hidden></button>
+  </header>
+  <main id="main" class="page narrow">
+    <section data-view="out" hidden>
+      <h1 data-title>Sign in</h1>
+      <p class="lede">Your game saves will follow you to any computer.</p>
+      <div class="switch" role="group" aria-label="Sign in or create an account">
+        <button type="button" data-mode="login" aria-pressed="true">Sign in</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <form data-auth novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" aria-describedby="username-help auth-error">
+        <p class="help" id="username-help" data-signup-only hidden>3 to 20 letters, numbers or underscores.</p>
+        <label for="password">Password</label>
+        <div class="reveal">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="password-help auth-error">
+          <button type="button" data-reveal aria-pressed="false">Show</button>
+        </div>
+        <p class="help" id="password-help" data-signup-only hidden>At least 8 characters. We don’t ask for an email, so a forgotten password can’t be reset. Write it down.</p>
+        <p class="error" id="auth-error" role="alert"></p>
+        <button class="btn" data-submit>Sign in</button>
+      </form>
+    </section>
+
+    <section data-view="in" hidden>
+      <h1 data-name></h1>
+      <p class="lede">You’re signed in. Games save to your account.</p>
+      <h2>Cloud saves</h2>
+      <ul class="saves" data-saves></ul>
+      <p class="muted" data-no-saves hidden>Nothing saved yet. Saves show up here once you’ve played something.</p>
+      <p class="error" data-account-error role="alert"></p>
+      <button class="btn quiet" type="button" data-sign-out>Sign out</button>
+      <details class="danger">
+        <summary>Delete account</summary>
+        <form data-delete>
+          <p>This deletes your account and every cloud save. It can’t be undone.</p>
+          <label for="confirm-password">Password</label>
+          <input id="confirm-password" type="password" autocomplete="current-password" required maxlength="200">
+          <p class="error" data-delete-error role="alert"></p>
+          <button class="btn red">Delete account</button>
+        </form>
+      </details>
+    </section>
+    <p class="error" data-load-error role="alert" hidden>Couldn’t reach the account server. Refresh the page to try again.</p>
+    <noscript><p>Turn on JavaScript to sign in.</p></noscript>
+  </main>
+</body>
+</html>

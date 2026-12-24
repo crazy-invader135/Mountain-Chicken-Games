@@ -1,0 +1,13 @@
+{
+  "name": "mountainchickengames",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply mountainchickengames --local && wrangler dev",
+    "test": "node --test",
+    "deploy": "wrangler d1 migrations apply mountainchickengames --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

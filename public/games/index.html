@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Games · MountainChickenGames</title>
+  <meta name="description" content="Every game on MountainChickenGames.">
+  <meta name="theme-color" content="#1b2925">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/motion.js"></script>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/games.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="side">
+    <a class="brand" href="/" aria-label="MountainChickenGames home">
+      <img src="/img/logo.svg" alt="" width="212" height="157">
+      <span>Mountain<br>Chicken<br>Games</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/games/" aria-current="page">Games</a>
+      <a href="/sign-in" data-account>Sign in</a>
+      <span class="hopper" aria-hidden="true"><img class="sit" src="/img/logo.svg" alt=""><img class="leap" src="/img/leap.svg" alt=""></span>
+    </nav>
+    <button class="motion" type="button" hidden></button>
+  </header>
+  <main id="main" class="page">
+    <h1>Games</h1>
+    <ul class="grid" data-games></ul>
+    <div class="empty" data-empty hidden>
+      <div class="perch"><img src="/img/logo.svg" alt="" width="212" height="157"></div>
+      <h2>No games yet</h2>
+      <p>The first one is still being made.</p>
+    </div>
+    <p class="error" data-games-error role="alert" hidden>The games list didn’t load. Refresh the page to try again.</p>
+    <noscript><p>Turn on JavaScript to see the games.</p></noscript>
+  </main>
+</body>
+</html>
