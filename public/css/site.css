@@ -14,7 +14,7 @@
   --text: #f2f2f2;
   --muted: #9b9b9b;
   --red: #ff8a7a;
-  --side-w: 240px;
+  --side-w: 248px;
   --out: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -47,31 +47,21 @@ button { cursor: pointer; }
 .side {
   position: fixed; inset: 0 auto 0 0; z-index: 10;
   width: var(--side-w);
-  padding: 24px 20px;
+  padding: 20px 12px;
   background: var(--side);
-  border-right: 1px solid var(--border);
   view-transition-name: side;
 }
-.brand { display: grid; gap: 12px; text-decoration: none; font-weight: 600; }
-.brand img { width: 64px; }
-.nav { position: relative; display: grid; margin-top: 32px; }
+.brand { display: flex; align-items: center; gap: 8px; padding: 4px 12px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+.brand img { width: 32px; }
+.nav { display: grid; gap: 2px; margin-top: 24px; }
 .nav a {
-  padding: 10px 48px 10px 0;
+  padding: 8px 12px 9px; border-radius: 8px;
   text-decoration: none; color: var(--muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: color .15s;
 }
 .nav a:hover, .nav a[aria-current] { color: var(--text); }
-.hopper {
-  position: absolute; top: 0; left: 0; width: 32px;
-  pointer-events: none; opacity: 0;
-  view-transition-name: hopper;
-}
-.hopper.ready { opacity: 1; }
-.leap, .air .sit { display: none; }
-.air .leap { display: block; }
-.motion { position: fixed; z-index: 11; left: 20px; bottom: 18px; padding: 6px 0; background: none; border: 0; color: var(--muted); font-size: .9375rem; }
-.motion:hover { color: var(--text); }
+.nav a[aria-current] { background: var(--raise); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -91,7 +81,7 @@ button { cursor: pointer; }
 
 /* ---------- pages ---------- */
 .hero { min-height: 100svh; padding: 32px; display: grid; justify-items: center; align-content: center; text-align: center; }
-.frog { display: grid; place-items: end center; width: 200px; height: 148px; padding: 0; background: none; border: 0; transform-origin: 50% 100%; }
+.frog { width: 200px; overflow: visible; transform-origin: 50% 100%; will-change: transform; }
 .hero h1 { font-size: clamp(1.625rem, 5vw, 2.75rem); margin: 28px 0 24px; }
 .page, .latest { padding: 48px; max-width: 1200px; }
 .page.narrow { max-width: 500px; }
@@ -99,17 +89,26 @@ button { cursor: pointer; }
 .latest h2 { margin-bottom: 24px; }
 .lede { margin: 8px 0 28px; color: var(--muted); }
 
-.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 24px; }
-.page .grid { margin-top: 28px; }
-.grid:empty { display: none; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 24px; }
+.grid:empty, .feature:empty { display: none; }
 .card { display: block; text-decoration: none; }
-.cover { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 12px; border-radius: 10px; background: var(--raise); }
-.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--out); }
+.cover { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 10px; background: var(--raise); }
+.cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--out); }
 .cover img.blank { width: 36%; height: auto; }
-.card:hover .cover img { transform: scale(1.04); }
-.card h3 { font-size: 1.0625rem; }
+.card:hover .cover img { transform: scale(1.03); }
+.card h2, .card h3 { margin-top: 12px; font-size: 1.0625rem; }
 .card p { margin-top: 4px; color: var(--muted); }
 .empty { margin-top: 12px; color: var(--muted); }
+
+/* the newest game, shown large at the top of the games page */
+.feature { margin: 24px 0 40px; }
+.feature .card { display: grid; grid-template-columns: 3fr 2fr; align-items: center; overflow: hidden; border-radius: 14px; background: var(--raise); }
+.feature .cover { height: 100%; border-radius: 0; }
+.feature .info { padding: 32px; }
+.feature h2 { margin: 0; font-size: 1.75rem; }
+.feature p { margin-top: 10px; }
+.feature .btn { margin-top: 24px; }
+.feature .card:hover .btn { background: #d6d6d6; }
 
 /* ---------- account ---------- */
 .switch { display: flex; gap: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
@@ -144,22 +143,25 @@ form .error { margin-bottom: 18px; }
 /* ---------- phones: sidebar becomes a bottom bar ---------- */
 @media (max-width: 800px) {
   body { padding: 0 0 calc(56px + env(safe-area-inset-bottom)); }
-  .side { inset: auto 0 0; width: auto; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-top: 1px solid var(--border); }
+  .side { inset: auto 0 0; width: auto; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--border); }
   .brand { display: none; }
-  .nav { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav a { padding: 15px 8px; text-align: center; }
-  .hero { min-height: calc(100svh - 132px); }
+  .nav { margin: 0; gap: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav a { padding: 15px 8px; text-align: center; border-radius: 0; }
+  .nav a[aria-current] { background: none; }
+  .hero { min-height: calc(100svh - 57px - env(safe-area-inset-bottom)); }
   .page, .latest { padding: 32px 24px; }
-  .motion { position: static; display: block; margin: 0 24px 40px; }
+  .feature .card { grid-template-columns: 1fr; }
+  .feature .info { padding: 20px; }
+  .feature h2 { font-size: 1.5rem; }
+  .feature .btn { margin-top: 18px; }
 }
 
-/* ---------- motion: data-motion is set by js/motion.js ---------- */
+/* ---------- motion ---------- */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
-::view-transition-group(hopper) { animation-duration: .3s; z-index: 11; }
 main { animation: appear .35s var(--out); }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } }
-html:not([data-motion=on]) * { animation: none !important; transition: none !important; }
-html:not([data-motion=on])::view-transition-group(*),
-html:not([data-motion=on])::view-transition-old(*),
-html:not([data-motion=on])::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  * { animation: none !important; transition: none !important; }
+}

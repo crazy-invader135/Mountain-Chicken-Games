@@ -16,7 +16,7 @@ npm run deploy   # put it live
 ## Add a game
 
 1. Put the game in `public/games/<id>/`, with an `index.html`. The id is lowercase letters, numbers and dashes.
-2. Add it to the top of `public/games/games.json`:
+2. Add it to the top of `public/games/games.json`. The first game in the list is shown large on the games page:
 
    ```json
    [
