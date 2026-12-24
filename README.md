@@ -1,5 +1,7 @@
 # MountainChickenGames
 
+Live at https://mountainchickengames.ohio69uwu.workers.dev
+
 The site is plain HTML, CSS and JavaScript in `public/`. A Cloudflare Worker (`src/worker.js`) serves it and handles accounts and cloud saves, which live in a Cloudflare D1 database.
 
 ## Run it
