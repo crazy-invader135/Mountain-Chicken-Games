@@ -14,7 +14,7 @@ function spot(link) {
   const h = frog.offsetWidth * 0.74;
   return phone.matches
     ? { x: link.offsetLeft + (link.offsetWidth - frog.offsetWidth) / 2, y: -h - 1 }
-    : { x: link.offsetLeft + link.offsetWidth - frog.offsetWidth - 2, y: link.offsetTop + link.offsetHeight - h - 2 };
+    : { x: link.offsetLeft + link.offsetWidth - frog.offsetWidth, y: link.offsetTop + link.offsetHeight - h - 10 };
 }
 const place = ({ x, y }) => `translate(${x}px, ${y}px)`;
 
