@@ -1,8 +1,7 @@
-// Fills every [data-games] list from /games/games.json. The games page shows the first game large in [data-feature]. See the README for how to add a game.
+// Fills every [data-games] list from /games/games.json. See the README for how to add a game.
 const lists = document.querySelectorAll("[data-games]");
 const empty = document.querySelector("[data-empty]");
 const latest = document.querySelector("[data-latest]");
-const feature = document.querySelector("[data-feature]");
 
 function card(game) {
   const a = document.createElement("a");
@@ -33,22 +32,11 @@ function item(game) {
   return li;
 }
 
-function big(game) {
-  const a = card(game);
-  const play = document.createElement("span");
-  play.className = "btn";
-  play.textContent = "Play";
-  a.lastChild.append(play);
-  return a;
-}
-
 try {
   const res = await fetch("/games/games.json");
   if (!res.ok) throw new Error(`games.json: ${res.status}`);
   const games = await res.json();
-  if (feature && games.length) feature.append(big(games[0]));
-  const rest = feature ? games.slice(1) : games;
-  for (const list of lists) list.append(...rest.slice(0, Number(list.dataset.games) || undefined).map(item));
+  for (const list of lists) list.append(...games.slice(0, Number(list.dataset.games) || undefined).map(item));
   if (empty) empty.hidden = games.length > 0;
   if (latest) latest.hidden = games.length === 0;
 } catch (err) {
